@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 # Create a app variable (any name can be valid)
 
@@ -20,6 +20,14 @@ def about():
     # return "This is About page"
     return render_template("about.html")
 
+@app.route("/login" , methods = ['GET','POST'])
+
+def login():
+    if request.method == 'POST':
+        email = request.form['email']
+        password = request.form['password']
+        print(email, password)
+    return render_template('login.html')
 
 # to run app
 
